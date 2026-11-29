@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #f2efeb;
+  --ink: #1a1a1a;
+  --accent: #d97706;
+  --ink-faint: rgba(26, 26, 26, 0.11);
+  --ink-medium: rgba(26, 26, 26, 0.62);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Variation 2 Dotted Drafting Grid */
+.bg-drafting-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(var(--ink-faint) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-stone-canvas {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(26, 26, 26, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Variation 2 Card with 4px Offset Wireframe Shadow */
+.industrial-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+  isolation: isolate;
+}
+
+.industrial-card::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: -4px;
+  bottom: -4px;
+  border: 1px solid var(--ink);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Variation 2 Mono Label */
+.industrial-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-medium);
+  font-weight: 700;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Industrial Range Slider */
+input[type="range"].industrial-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(26, 26, 26, 0.18);
+  outline: none;
+}
+
+input[type="range"].industrial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].industrial-slider::-webkit-slider-thumb:hover {
+  background: var(--accent);
+  transform: scale(1.06);
+}
+
+input[type="range"].industrial-slider::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border-radius: 0;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
